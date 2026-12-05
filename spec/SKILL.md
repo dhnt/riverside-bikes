@@ -71,9 +71,9 @@ measured bands; the first runs measure them.
   [CONTRACT.saturday-hours.md](CONTRACT.saturday-hours.md), judged after
   `CONTRACT.md` with its own data file `examples/shop-saturday-closed.json`
   (the reference shop's own data opens on Saturdays; this second file closes
-  Saturday for this story only). The contracts check operations through the
-  CLI, the golden surface in the current shapeware spec; MCP for app
-  operations is not yet in the spec or the judge and is owed.
+  Saturday for this story only). Operations are checked through the CLI;
+  bashy offers a registered CLI to agents over MCP without the app coding
+  anything.
 
 ## Decided at the spec review (2026-12-04, Sprint 794 director and manager)
 1. A booking on a closed day is refused, naming the next open day (v0.2):
