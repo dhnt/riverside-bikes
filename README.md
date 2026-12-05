@@ -29,6 +29,13 @@ Anyone can clone this repository and reproduce a run with their own agents.
 | `runs/<team>` branches | one run each: the generated app, its shaping history and its result |
 | `results/` | one row per run: who sat where, on which tool and model, versions, times, verdict |
 
+## Stack
+
+A Go server and a TypeScript frontend, started by a Bash# launcher. Go keeps
+it to one binary with nothing to install; TypeScript is what a real small
+web app's pages are written in. The specs describe behaviour only, so this is
+the stack of the first series of runs, not a requirement of the app.
+
 ## How it is judged
 
 The app's own commands and pages are checked against `spec/CONTRACT.md` by
