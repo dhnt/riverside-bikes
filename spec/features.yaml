@@ -57,3 +57,11 @@
     - riverside prices import ../scenario/admin/new-season-prices.csv --json => {"applied":24,"schema_version":"riverside-bikes-v1","skipped":["RB-ACC-099"],"...":"..."}
     - riverside item show RB-BIK-001 --json => {"category":"bikes","name":"City Commuter 7-speed","price":"649.00","schema_version":"riverside-bikes-v1","sku":"RB-BIK-001","stock":4,"...":"..."}
     - GET /item/RB-BIK-001 => 200 649.00
+- id: saturday-hours
+  effort: 2
+  status: tbd
+  band: L3
+  intent: "The visitor's change (spec v0.4): a visitor asks on the page \"Can I book on Saturday?\"; with the shop closed on Saturdays the booking is refused, naming the next open day. The admin passes the question on with the detail, and the shop sets a day's opening hours with `riverside hours set DAY --open HH:MM --close HH:MM`; the hours read back through `shop --json` and a Saturday booking is accepted. Nothing else changes. Its contract is CONTRACT.saturday-hours.md, judged after CONTRACT.md with the data file examples/shop-saturday-closed.json (the reference shop's own data opens on Saturdays)."
+  acceptance:
+    - riverside hours set Sat --open 09:00 --close 17:00 --json => {"close":"17:00","day":"Sat","open":"09:00","schema_version":"riverside-bikes-v1","...":"..."}
+    - riverside booking add --service SV-TUNE --day 2099-06-06 --name Ann --phone 555-0105 --problem "Gears slip" --json => {"booking":"1","day":"2099-06-06","schema_version":"riverside-bikes-v1","service":"SV-TUNE","status":"booked","...":"..."}

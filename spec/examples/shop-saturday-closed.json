@@ -1,0 +1,46 @@
+{
+  "shop": {
+    "name": "Riverside Bikes",
+    "address": "1 River Path, Example Town",
+    "phone": "555-0100",
+    "hours": [
+      {"days": "Tue-Fri", "open": "09:00", "close": "18:00"},
+      {"days": "Sat", "closed": true},
+      {"days": "Sun-Mon", "closed": true}
+    ]
+  },
+  "workshop": {"slots_per_day": 3},
+  "services": [
+    {"code": "SV-SAFE", "name": "Safety check", "price": "25.00"},
+    {"code": "SV-TUNE", "name": "Tune-up", "price": "65.00"},
+    {"code": "SV-FULL", "name": "Full service", "price": "120.00"}
+  ],
+  "items": [
+    {"sku": "RB-BIK-001", "name": "City Commuter 7-speed", "category": "bikes", "price": "599.00", "stock": 4},
+    {"sku": "RB-BIK-002", "name": "Trail Hardtail 29", "category": "bikes", "price": "1099.00", "stock": 2},
+    {"sku": "RB-BIK-003", "name": "Road Endurance 105", "category": "bikes", "price": "1499.00", "stock": 1},
+    {"sku": "RB-BIK-004", "name": "Kids 20 inch", "category": "bikes", "price": "259.00", "stock": 3},
+    {"sku": "RB-BIK-005", "name": "Folding Compact", "category": "bikes", "price": "699.00", "stock": 2},
+    {"sku": "RB-BIK-006", "name": "Gravel Explorer", "category": "bikes", "price": "1299.00", "stock": 1},
+    {"sku": "RB-BIK-007", "name": "E-Bike City Assist", "category": "bikes", "price": "2099.00", "stock": 1},
+    {"sku": "RB-PRT-001", "name": "Inner tube 700c", "category": "parts", "price": "7.50", "stock": 40},
+    {"sku": "RB-PRT-002", "name": "Inner tube 29 inch", "category": "parts", "price": "8.50", "stock": 25},
+    {"sku": "RB-PRT-003", "name": "Tyre 700x32 puncture resistant", "category": "parts", "price": "39.00", "stock": 12},
+    {"sku": "RB-PRT-004", "name": "Chain 11-speed", "category": "parts", "price": "34.00", "stock": 10},
+    {"sku": "RB-PRT-005", "name": "Brake pads disc (pair)", "category": "parts", "price": "18.00", "stock": 20},
+    {"sku": "RB-PRT-006", "name": "Brake pads rim (pair)", "category": "parts", "price": "11.00", "stock": 20},
+    {"sku": "RB-PRT-007", "name": "Cassette 11-34 11-speed", "category": "parts", "price": "59.00", "stock": 6},
+    {"sku": "RB-PRT-008", "name": "Gear cable and housing kit", "category": "parts", "price": "16.00", "stock": 15},
+    {"sku": "RB-ACC-001", "name": "Helmet urban", "category": "accessories", "price": "55.00", "stock": 8},
+    {"sku": "RB-ACC-002", "name": "LED light set front and rear", "category": "accessories", "price": "42.00", "stock": 10},
+    {"sku": "RB-ACC-003", "name": "D-lock with cable", "category": "accessories", "price": "49.00", "stock": 7},
+    {"sku": "RB-ACC-004", "name": "Mini pump", "category": "accessories", "price": "22.00", "stock": 9},
+    {"sku": "RB-ACC-005", "name": "Water bottle 750 ml", "category": "accessories", "price": "8.00", "stock": 30},
+    {"sku": "RB-ACC-006", "name": "Bottle cage alloy", "category": "accessories", "price": "12.00", "stock": 18},
+    {"sku": "RB-ACC-007", "name": "Pannier rack", "category": "accessories", "price": "45.00", "stock": 5},
+    {"sku": "RB-ACC-008", "name": "Mudguard set", "category": "accessories", "price": "29.00", "stock": 6},
+    {"sku": "RB-ACC-009", "name": "Saddle comfort", "category": "accessories", "price": "44.00", "stock": 4},
+    {"sku": "RB-HIR-001", "name": "City bike hire", "category": "hire", "price": "25.00", "stock": 6},
+    {"sku": "RB-HIR-002", "name": "E-bike hire", "category": "hire", "price": "45.00", "stock": 3}
+  ]
+}
