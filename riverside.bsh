@@ -1,0 +1,31 @@
+#!/usr/bin/env -S bashy --bashsharp
+# Riverside Bikes launcher. The `build` verb builds the Go server and the
+# TypeScript frontend into one binary, bin/riverside. Go, node and npm are
+# taken as bashy provisions them ("$BASHY" go/node/npm), never a bare name
+# from PATH.
+set -euo pipefail
+export BASHY_HINTS=off
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+bashy_bin="${BASHY:-bashy}"
+
+case "${1:-}" in
+build)
+  # 1. TypeScript frontend: install the pinned compiler and emit the JS
+  # bundle the server embeds.
+  (cd "$here/web" && \
+    "$bashy_bin" npm install --no-audit --no-fund --no-progress --ignore-scripts >/dev/null && \
+    "$bashy_bin" node node_modules/typescript/bin/tsc -p tsconfig.json)
+  # 2. Go server with the bundle embedded, into one binary. GOWORK=off
+  # so an ambient workspace (the umbrella's go.work) never redirects it.
+  mkdir -p "$here/bin"
+  (cd "$here" && \
+    GOWORK=off "$bashy_bin" go build -trimpath -o "bin/riverside" ./cmd/riverside)
+  ;;
+-h|--help)
+  echo "riverside.bsh build — build bin/riverside (Go server + TypeScript frontend)"
+  ;;
+*)
+  echo "riverside.bsh: usage: riverside.bsh build" >&2
+  exit 2
+  ;;
+esac
