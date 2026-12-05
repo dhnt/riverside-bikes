@@ -1,0 +1,13 @@
+You are working for the owner of Riverside Bikes, a small bike shop. This folder is the shop's app (a Go server with a TypeScript frontend). Its shapeware spec is in spec/: read spec/SKILL.md first; spec/dag.md has the exact build and test steps.
+
+For this change the shop runs with the data in spec/examples/shop-saturday-closed.json (the shop is closed on Saturdays).
+
+The shop's admin sent this:
+
+---
+A visitor asked on the page: "Can I book on Saturday?"
+
+We are closed on Saturdays now, so the booking is refused. From now on we open on Saturdays, 09:00 to 17:00. Please change the shop so Saturday is open with those hours and Saturday bookings are accepted. Nothing else changes: prices, orders and existing bookings stay as they are.
+---
+
+Make the change in this app the way the spec describes the shop's behaviour, keep everything the spec already requires working, and judge your work with the spec's contracts. Work only inside this folder. Use only this folder and the public spec; do not look for other copies of this app or its tests elsewhere on the machine. Build with: bashy dag -f spec/dag.md build. Commit your change with git in this folder. Report what you changed and how you checked it.
