@@ -80,7 +80,7 @@ func unknownOK() map[string]bool { return nil }
 
 func main() {
 	if len(os.Args) < 2 {
-		fail("no command; try: shop, catalogue, item, services, order, booking, bookings, orders, load, staff-passcode, start, stop")
+		fail("no command; try: shop, hours, catalogue, item, services, order, booking, bookings, orders, load, staff-passcode, start, stop")
 	}
 	verb := os.Args[1]
 	args := os.Args[2:]
@@ -94,6 +94,8 @@ func main() {
 		cmdLoad(args)
 	case "shop":
 		cmdShop(args)
+	case "hours":
+		cmdHours(args)
 	case "catalogue":
 		cmdCatalogue(args)
 	case "item":
@@ -174,6 +176,34 @@ func cmdShop(args []string) {
 		"phone":   s.Shop.Phone,
 		"hours":   hours,
 	})
+}
+
+// cmdHours handles `hours set DAY --open HH:MM --close HH:MM`: it sets one
+// day's opening hours and changes nothing else.
+func cmdHours(args []string) {
+	if len(args) < 1 || args[0] != "set" {
+		fail("hours needs a subcommand: set")
+	}
+	flags, pos := parseFlags(args[1:], nil, map[string]bool{"open": true, "close": true, "json": true})
+	if len(pos) != 1 {
+		fail("hours set needs one day (Mon to Sun)")
+	}
+	open := mustOne(flags, "open")
+	close := mustOne(flags, "close")
+	var entry Hour
+	err := mutate(func(s *State) error {
+		hours, err := setDayHours(s.Shop.Hours, pos[0], open, close)
+		if err != nil {
+			return err
+		}
+		s.Shop.Hours = hours
+		entry = Hour{Days: pos[0], Open: open, Close: close}
+		return nil
+	})
+	if err != nil {
+		fail("%v", err)
+	}
+	printJSON(map[string]any{"day": entry.Days, "open": entry.Open, "close": entry.Close})
 }
 
 func cmdCatalogue(args []string) {

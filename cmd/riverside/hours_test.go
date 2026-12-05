@@ -145,3 +145,88 @@ func TestCheckBookingDay(t *testing.T) {
 		t.Errorf("checkBookingDay(Monday) = %v", err)
 	}
 }
+
+func TestSetDayHoursReplacesSingleDay(t *testing.T) {
+	in := []Hour{
+		{Days: "Tue-Fri", Open: "09:00", Close: "18:00"},
+		{Days: "Sat", Closed: true},
+		{Days: "Sun-Mon", Closed: true},
+	}
+	got, err := setDayHours(in, "Sat", "09:00", "17:00")
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []Hour{
+		{Days: "Tue-Fri", Open: "09:00", Close: "18:00"},
+		{Days: "Sat", Open: "09:00", Close: "17:00"},
+		{Days: "Sun-Mon", Closed: true},
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("got %+v, want %+v", got, want)
+	}
+	if !isOpenDay(got, time.Date(2099, 6, 6, 0, 0, 0, 0, time.UTC)) {
+		t.Error("Saturday 2099-06-06 should be open")
+	}
+}
+
+func TestSetDayHoursSplitsRange(t *testing.T) {
+	in := []Hour{
+		{Days: "Tue-Fri", Open: "09:00", Close: "18:00"},
+		{Days: "Sun-Mon", Closed: true},
+	}
+	got, err := setDayHours(in, "Wed", "10:00", "16:00")
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []Hour{
+		{Days: "Tue", Open: "09:00", Close: "18:00"},
+		{Days: "Wed", Open: "10:00", Close: "16:00"},
+		{Days: "Thu-Fri", Open: "09:00", Close: "18:00"},
+		{Days: "Sun-Mon", Closed: true},
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("got %+v, want %+v", got, want)
+	}
+	got, err = setDayHours(in, "Mon", "09:00", "12:00")
+	if err != nil {
+		t.Fatal(err)
+	}
+	want = []Hour{
+		{Days: "Tue-Fri", Open: "09:00", Close: "18:00"},
+		{Days: "Sun", Closed: true},
+		{Days: "Mon", Open: "09:00", Close: "12:00"},
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("wrapping split: got %+v, want %+v", got, want)
+	}
+}
+
+func TestSetDayHoursAppendsUnnamedDay(t *testing.T) {
+	in := []Hour{{Days: "Tue-Fri", Open: "09:00", Close: "18:00"}}
+	got, err := setDayHours(in, "Sat", "09:00", "17:00")
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []Hour{in[0], {Days: "Sat", Open: "09:00", Close: "17:00"}}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("got %+v, want %+v", got, want)
+	}
+}
+
+func TestSetDayHoursRefusesInvalid(t *testing.T) {
+	in := []Hour{{Days: "Sat", Closed: true}}
+	cases := [][3]string{
+		{"Saturday", "09:00", "17:00"},
+		{"Sat-Sun", "09:00", "17:00"},
+		{"Sat", "09:00", "25:00"},
+		{"Sat", "9:00", "17:00"},
+		{"Sat", "09:60", "17:00"},
+		{"Sat", "17:00", "09:00"},
+		{"Sat", "09:00", "09:00"},
+	}
+	for _, c := range cases {
+		if _, err := setDayHours(in, c[0], c[1], c[2]); err == nil {
+			t.Errorf("setDayHours(%q, %q, %q) accepted, want refused", c[0], c[1], c[2])
+		}
+	}
+}

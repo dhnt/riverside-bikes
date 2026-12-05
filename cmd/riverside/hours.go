@@ -116,3 +116,92 @@ func checkBookingDay(hours []Hour, dayStr string) error {
 	}
 	return fmt.Errorf("the shop is closed on %s", dayStr)
 }
+
+// parseClock validates a 24-hour HH:MM time and returns minutes past
+// midnight.
+func parseClock(s string) (int, bool) {
+	if len(s) != 5 || s[2] != ':' {
+		return 0, false
+	}
+	for _, i := range []int{0, 1, 3, 4} {
+		if s[i] < '0' || s[i] > '9' {
+			return 0, false
+		}
+	}
+	h := int(s[0]-'0')*10 + int(s[1]-'0')
+	m := int(s[3]-'0')*10 + int(s[4]-'0')
+	if h > 23 || m > 59 {
+		return 0, false
+	}
+	return h*60 + m, true
+}
+
+// formatDays writes a run of consecutive weekdays (in week order, possibly
+// wrapping) as a single day name or a range A-B.
+func formatDays(days []int) string {
+	if len(days) == 1 {
+		return dayNames[days[0]]
+	}
+	return dayNames[days[0]] + "-" + dayNames[days[len(days)-1]]
+}
+
+// setDayHours returns hours with one day's entry replaced by
+// {"days": day, "open", "close"} in place. An entry naming only that day is
+// updated; a range containing it is split so the other days keep their
+// hours. Other entries and their order are unchanged. When no entry names
+// the day, the new entry is appended.
+func setDayHours(hours []Hour, day, open, close string) ([]Hour, error) {
+	target, ok := dayIndex(day)
+	if !ok || strings.TrimSpace(day) != day {
+		return nil, fmt.Errorf("invalid day %s (use one of Mon, Tue, Wed, Thu, Fri, Sat, Sun)", day)
+	}
+	o, okO := parseClock(open)
+	c, okC := parseClock(close)
+	if !okO || !okC {
+		bad := open
+		if okO {
+			bad = close
+		}
+		return nil, fmt.Errorf("invalid time %s (use 24-hour HH:MM)", bad)
+	}
+	if c <= o {
+		return nil, fmt.Errorf("invalid time: close %s must be later than open %s", close, open)
+	}
+	entry := Hour{Days: dayNames[target], Open: open, Close: close}
+	out := make([]Hour, 0, len(hours)+2)
+	placed := false
+	for _, h := range hours {
+		days, err := parseDays(h.Days)
+		pos := -1
+		if err == nil {
+			for i, d := range days {
+				if d == target {
+					pos = i
+					break
+				}
+			}
+		}
+		if pos < 0 {
+			out = append(out, h)
+			continue
+		}
+		if pos > 0 {
+			before := h
+			before.Days = formatDays(days[:pos])
+			out = append(out, before)
+		}
+		if !placed {
+			out = append(out, entry)
+			placed = true
+		}
+		if pos < len(days)-1 {
+			after := h
+			after.Days = formatDays(days[pos+1:])
+			out = append(out, after)
+		}
+	}
+	if !placed {
+		out = append(out, entry)
+	}
+	return out, nil
+}
