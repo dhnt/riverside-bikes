@@ -1,0 +1,58 @@
+# Riverside Bikes feature list (shapeware v0.1). Ids are stable across versions.
+# effort: relative size in Fibonacci points. band: the minimum band to build the feature (stated floor, unmeasured; Sprint 794 R0).
+- id: shop-data
+  effort: 2
+  status: tbd
+  band: L3
+  intent: Load the shop's details, opening hours, service menu and catalogue from a JSON file (examples/shop.json) and read them back (CONTRACT.md C-01 to C-05).
+  acceptance:
+    - riverside load examples/shop.json --json => {"items":26,"schema_version":"riverside-bikes-v1","services":3,"...":"..."}
+    - riverside item show RB-PRT-001 --json => {"category":"parts","name":"Inner tube 700c","price":"7.50","schema_version":"riverside-bikes-v1","sku":"RB-PRT-001","stock":40,"...":"..."}
+- id: order
+  effort: 3
+  status: tbd
+  band: L3
+  intent: A customer places an order for items from the catalogue, paid in the shop or on collection; placing it reserves stock; unknown, hire and over-stock items are refused (CONTRACT.md O-01 to O-09).
+  acceptance:
+    - riverside order place --name Ada --phone 555-0101 --item RB-PRT-001=2 --item RB-ACC-004=1 --json => {"order":"1","schema_version":"riverside-bikes-v1","status":"placed","total":"37.00","...":"..."}
+    - riverside order place --name Bo --phone 555-0102 --item RB-HIR-001=1 --json => ERROR 1 RB-HIR-001 is hired in the shop
+- id: order-status
+  effort: 2
+  status: tbd
+  band: L3
+  intent: Staff move an order through placed, ready, collected or cancelled, and list orders (CONTRACT.md O-10 to O-13).
+  acceptance:
+    - riverside order status 1 ready --json => {"order":"1","schema_version":"riverside-bikes-v1","status":"ready","...":"..."}
+- id: booking
+  effort: 3
+  status: tbd
+  band: L3
+  intent: A customer books a workshop service on a day with a free slot; staff move bookings through booked, in-workshop, done or cancelled and list a day's bookings (CONTRACT.md B-01 to B-08).
+  acceptance:
+    - riverside booking add --service SV-TUNE --day 2099-06-03 --name Ada --phone 555-0101 --problem "Gears slip" --json => {"booking":"1","day":"2099-06-03","schema_version":"riverside-bikes-v1","service":"SV-TUNE","status":"booked","...":"..."}
+- id: staff-edit
+  effort: 2
+  status: tbd
+  band: L3
+  intent: Staff edit an item's price and stock one item at a time, and set the passcode for the staff pages (CONTRACT.md S-01 to S-03).
+  acceptance:
+    - riverside item set RB-PRT-001 --price 8.00 --stock 50 --json => {"price":"8.00","schema_version":"riverside-bikes-v1","sku":"RB-PRT-001","stock":50,"...":"..."}
+- id: pages
+  effort: 5
+  status: tbd
+  band: L3
+  intent: The shop's pages on loopback, with every form in the served HTML; a TypeScript frontend may enhance them (CONTRACT.md P-01 to P-04, U-01 to U-04).
+  acceptance:
+    - riverside start --json => {"schema_version":"riverside-bikes-v1","status":"running","url":"http://localhost:{PORT}/","...":"..."}
+    - GET /item/RB-PRT-001 => 200 Inner tube 700c
+    - GET /book => 200 Tune-up
+- id: price-import
+  effort: 3
+  status: tbd
+  band: L3
+  intent: "The admin's change (scenario Act 2): staff load a price sheet (CSV with columns sku,name,price) in the staff view, see what would change (old and new price; unknown stock codes skipped and listed), and apply it. Not in the starter's first build: the contractor shapes it on request and adds its contract assertions, including the staff page's import form."
+  acceptance:
+    - riverside prices import ../scenario/admin/new-season-prices.csv --preview --json => {"changed":24,"schema_version":"riverside-bikes-v1","skipped":["RB-ACC-099"],"...":"..."}
+    - riverside prices import ../scenario/admin/new-season-prices.csv --json => {"applied":24,"schema_version":"riverside-bikes-v1","skipped":["RB-ACC-099"],"...":"..."}
+    - riverside item show RB-BIK-001 --json => {"category":"bikes","name":"City Commuter 7-speed","price":"649.00","schema_version":"riverside-bikes-v1","sku":"RB-BIK-001","stock":4,"...":"..."}
+    - GET /item/RB-BIK-001 => 200 649.00

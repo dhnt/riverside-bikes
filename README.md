@@ -5,7 +5,7 @@ test of software shaping: the app is not written by hand. It is built and
 then changed by AI coding agents working from the specs in this repository,
 with a person approving each change.
 
-**Status: in preparation.** The specs are being written. Nothing here runs yet.
+**Status: in preparation.** The specs (`spec/`, v0.1) are written and in review. Nothing here runs yet.
 
 ## What this repository is for
 
