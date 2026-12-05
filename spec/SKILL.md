@@ -5,7 +5,7 @@ compatibility: Runs with bashy (pure-Go Bash 5.3 + Bash#); without bashy the ste
 metadata:
   type: shapeware
   shapeware: "0.1"
-  version: "0.3.0"
+  version: "0.4.0"
   min-band: "L3"
   seat-min-band: "owner=L3 admin=L3 contractor=L3"
   requires: "has=bashy"
@@ -65,6 +65,15 @@ measured bands; the first runs measure them.
   `status: tbd`: built by shaping, not in the first build. Its contract is
   [CONTRACT.price-import.md](CONTRACT.price-import.md) (v0.3), judged after
   `CONTRACT.md`; the starter without the change fails it.
+- The Saturday hours (`saturday-hours`) is the visitor's change in the
+  scenario (spec v0.4), `status: tbd`: a visitor asks "Can I book on
+  Saturday?", the admin passes it on with the hours. Its contract is
+  [CONTRACT.saturday-hours.md](CONTRACT.saturday-hours.md), judged after
+  `CONTRACT.md` with its own data file `examples/shop-saturday-closed.json`
+  (the reference shop's own data opens on Saturdays; this second file closes
+  Saturday for this story only). The contracts check operations through the
+  CLI, the golden surface in the current shapeware spec; MCP for app
+  operations is not yet in the spec or the judge and is owed.
 
 ## Decided at the spec review (2026-12-04, Sprint 794 director and manager)
 1. A booking on a closed day is refused, naming the next open day (v0.2):

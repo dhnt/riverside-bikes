@@ -1,0 +1,9 @@
+A visitor asked on the page: "Can I book on Saturday?"
+
+We are closed on Saturdays now, so the booking is refused. From now on we
+open on Saturdays, 09:00 to 17:00. Please change the shop so Saturday is open
+with those hours and Saturday bookings are accepted. Nothing else changes:
+prices, orders and existing bookings stay as they are.
+
+(The admin passes the visitor's question on with the detail. Fake data for
+the Riverside Bikes scenario.)
