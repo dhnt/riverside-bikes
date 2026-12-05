@@ -36,14 +36,7 @@ func readServer() *serverInfo {
 }
 
 func serverAlive(info *serverInfo) bool {
-	if info == nil {
-		return false
-	}
-	proc, err := os.FindProcess(info.PID)
-	if err != nil {
-		return false
-	}
-	if err := proc.Signal(syscall.Signal(0)); err != nil {
+	if info == nil || info.Port == 0 {
 		return false
 	}
 	conn, err := net.DialTimeout("tcp", net.JoinHostPort("127.0.0.1", strconv.Itoa(info.Port)), time.Second)
@@ -70,7 +63,7 @@ func cmdStart(args []string) {
 	readyPath := filepath.Join(stateDir(), "ready")
 	os.Remove(readyPath)
 	cmd := exec.Command(exe, "serve")
-	cmd.SysProcAttr = &syscall.SysProcAttr{Setsid: true}
+	cmd.SysProcAttr = detachedAttr()
 	cmd.Stdin = nil
 	var logf *os.File
 	if f, err := os.OpenFile(filepath.Join(stateDir(), "server.log"), os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644); err == nil {

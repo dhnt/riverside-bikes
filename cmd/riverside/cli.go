@@ -408,6 +408,9 @@ func cmdBooking(args []string) {
 			if s.serviceByCode(service) == nil {
 				return fmt.Errorf("unknown service %s", service)
 			}
+			if err := checkBookingDay(s.Shop.Hours, day); err != nil {
+				return err
+			}
 			held := 0
 			for _, b := range s.Bookings {
 				if b.Day == day && b.Status != "cancelled" {

@@ -254,6 +254,9 @@ func handleBook(w http.ResponseWriter, r *http.Request) {
 			if st.serviceByCode(service) == nil {
 				return fmt.Errorf("unknown service %s", service)
 			}
+			if err := checkBookingDay(st.Shop.Hours, day); err != nil {
+				return err
+			}
 			held := 0
 			for _, bk := range st.Bookings {
 				if bk.Day == day && bk.Status != "cancelled" {
