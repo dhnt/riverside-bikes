@@ -1,0 +1,17 @@
+From: Trade Desk <trade@example.com>
+To: Riverside Bikes <shop@example.com>
+Subject: New-season retail prices from Monday
+
+Hello Riverside Bikes,
+
+Attached is our new-season retail price list (new-season-prices.csv). The
+new prices apply from Monday. Please update your listings before then.
+
+One line, RB-ACC-099 (frame bag), is a new item. If you do not stock it yet,
+just skip it.
+
+Thank you,
+Trade Desk
+
+(Fake data for the Riverside Bikes scenario. example.com is reserved for
+examples.)

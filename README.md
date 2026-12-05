@@ -25,6 +25,7 @@ Anyone can clone this repository and reproduce a run with their own agents.
 | Path or branch | Holds |
 |---|---|
 | `spec/` | the shapeware specs: `SKILL.md`, `CONTRACT.md`, `features.yaml`, `examples/`, `dag.md` |
+| `scenario/` | the story the runs act out, and the admin's files (fake data) |
 | `main` | the specs, this README, and the reference build from the first accepted run |
 | `runs/<team>` branches | one run each: the generated app, its shaping history and its result |
 | `results/` | one row per run: who sat where, on which tool and model, versions, times, verdict |
