@@ -80,7 +80,7 @@ func unknownOK() map[string]bool { return nil }
 
 func main() {
 	if len(os.Args) < 2 {
-		fail("no command; try: shop, catalogue, item, services, order, booking, bookings, orders, load, staff-passcode, start, stop")
+		fail("no command; try: shop, catalogue, item, prices, services, order, booking, bookings, orders, load, staff-passcode, start, stop")
 	}
 	verb := os.Args[1]
 	args := os.Args[2:]
@@ -108,6 +108,8 @@ func main() {
 		cmdBooking(args)
 	case "bookings":
 		cmdBookings(args)
+	case "prices":
+		cmdPrices(args)
 	case "staff-passcode":
 		cmdStaffPasscode(args)
 	case "start":
