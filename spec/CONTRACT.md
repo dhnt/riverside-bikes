@@ -1,8 +1,8 @@
 # Riverside Bikes contract (`CONTRACT.md`)
 
 Behavioural specification of the Riverside Bikes starter shop
-(`schema_version`: `"riverside-bikes-v1"`). Spec v0.1 (2026-12-04, Sprint 794
-R1). The command is `riverside`; the shop's pages are served on loopback by
+(`schema_version`: `"riverside-bikes-v1"`). Spec v0.2 (2026-12-04, Sprint 794
+R1: v0.2 refuses a booking on a closed day). The command is `riverside`; the shop's pages are served on loopback by
 `riverside start`. Any implementation that passes is Riverside Bikes.
 
 ## How assertions are judged
@@ -42,6 +42,10 @@ R1). The command is `riverside`; the shop's pages are served on loopback by
   `parts`, `accessories` and `hire`. A `hire` item's price is per day.
 - Data is kept in the user's home and survives `riverside stop`.
 - Lists keep the order of the loaded file.
+- Opening hours: each entry's `days` is one day name (`Mon`, `Tue`, `Wed`,
+  `Thu`, `Fri`, `Sat`, `Sun`) or a range `A-B` that runs forward through the
+  week and may wrap (`Sun-Mon` is Sunday and Monday). A day is open when an
+  entry without `"closed": true` names it, and closed otherwise.
 
 ## Orders
 
@@ -60,7 +64,9 @@ R1). The command is `riverside`; the shop's pages are served on loopback by
 
 - `riverside booking add --service CODE --day YYYY-MM-DD --name N --phone P
   --problem TEXT` books a workshop service. A day holds at most
-  `workshop.slots_per_day` bookings that are not cancelled.
+  `workshop.slots_per_day` bookings that are not cancelled. A booking on a day
+  the shop is closed is refused; the message names that day and the next
+  open day.
 - Booking statuses: `booked`, `in-workshop`, `done`, `cancelled`.
   Allowed moves: `booked` to `in-workshop`; `in-workshop` to `done`;
   `booked` to `cancelled`.
@@ -266,6 +272,14 @@ Refuse an unknown service.
 ```console
 $ riverside booking add --service SV-NONE --day 2099-06-04 --name Di --phone 555-0104 --problem "Flat tyre" --json
 error: unknown service SV-NONE...
+```
+exit: 1
+
+### B-09
+Refuse a booking on a day the shop is closed (Sunday 2099-06-07; Sunday and Monday are closed), naming the next open day.
+```console
+$ riverside booking add --service SV-SAFE --day 2099-06-07 --name Di --phone 555-0104 --problem "Flat tyre" --json
+error: the shop is closed on 2099-06-07; the next open day is 2099-06-09...
 ```
 exit: 1
 
