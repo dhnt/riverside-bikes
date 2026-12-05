@@ -5,7 +5,7 @@ compatibility: Runs with bashy (pure-Go Bash 5.3 + Bash#); without bashy the ste
 metadata:
   type: shapeware
   shapeware: "0.1"
-  version: "0.2.0"
+  version: "0.3.0"
   min-band: "L3"
   seat-min-band: "owner=L3 admin=L3 contractor=L3"
   requires: "has=bashy"
@@ -62,7 +62,9 @@ measured bands; the first runs measure them.
 - 2026-12-04 (Sprint 794 R1): order and booking numbers count from "1" per
   shop, so the contract binds no generated id.
 - The price import (`price-import`) is the admin's change in the scenario,
-  `status: tbd`: built by shaping, not in the first build.
+  `status: tbd`: built by shaping, not in the first build. Its contract is
+  [CONTRACT.price-import.md](CONTRACT.price-import.md) (v0.3), judged after
+  `CONTRACT.md`; the starter without the change fails it.
 
 ## Decided at the spec review (2026-12-04, Sprint 794 director and manager)
 1. A booking on a closed day is refused, naming the next open day (v0.2):

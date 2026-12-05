@@ -51,7 +51,7 @@
   effort: 3
   status: tbd
   band: L3
-  intent: "The admin's change (scenario Act 2): staff load a price sheet (CSV with columns sku,name,price) in the staff view, see what would change (old and new price; unknown stock codes skipped and listed), and apply it; the preview says that item names are not changed (only sku and price are read). Not in the starter's first build: the contractor shapes it on request and adds its contract assertions, including the staff page's import form."
+  intent: "The admin's change (scenario Act 2): staff load a price sheet (CSV with columns sku,name,price) in the staff view, see what would change (old and new price; unknown stock codes skipped and listed), and apply it; the preview says that item names are not changed (only sku and price are read). Not in the starter's first build: the contractor shapes it on request. Its contract is CONTRACT.price-import.md (spec v0.3), judged after CONTRACT.md; the contractor may add assertions for the staff page's import form."
   acceptance:
     - riverside prices import ../scenario/admin/new-season-prices.csv --preview --json => {"changed":24,"schema_version":"riverside-bikes-v1","skipped":["RB-ACC-099"],"...":"..."}
     - riverside prices import ../scenario/admin/new-season-prices.csv --json => {"applied":24,"schema_version":"riverside-bikes-v1","skipped":["RB-ACC-099"],"...":"..."}
