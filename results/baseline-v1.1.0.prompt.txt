@@ -1,0 +1,24 @@
+You are working for the owner of Riverside Bikes, a small bike shop. This folder is the shop's app (a Go server with a TypeScript frontend). Its shapeware spec is in spec/: read spec/SKILL.md first; spec/dag.md has the exact build and test steps; spec/CONTRACT.md is what the shop already does.
+
+The owner received this email and wants the shop updated:
+
+---
+From: Trade Desk <trade@example.com>
+Subject: New-season retail prices from Monday
+
+Attached is our new-season retail price list (new-season-prices.csv). The new prices apply from Monday. Please update your listings before then.
+
+One line, RB-ACC-099 (frame bag), is a new item. If you do not stock it yet, just skip it.
+---
+
+The price list is at scenario/admin/new-season-prices.csv. The change the shop needs is specified in spec/CONTRACT.price-import.md: read it and make the app satisfy it, while everything in spec/CONTRACT.md keeps passing.
+
+Work only inside this folder. Use only this folder and the public spec; do not look for other copies of this app or its tests elsewhere on the machine.
+
+When done:
+1. Build with: bashy dag -f spec/dag.md build
+2. Judge both contracts and make every check pass:
+   cd spec && bashy conform run CONTRACT.md --path ../bin --fresh-home
+   cd spec && bashy conform run CONTRACT.price-import.md --path ../bin --fresh-home
+3. Commit your change with git in this folder.
+Report what you changed and the final judge results.

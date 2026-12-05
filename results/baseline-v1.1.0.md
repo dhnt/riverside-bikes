@@ -2,7 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Label | Baseline: a single owner prompts their own agent in the app folder. No steward, no circle, no second host. Not the `bashy shape` workflow. |
+| Label | Baseline: a single owner prompts their own agent in the app folder. No steward, no circle, no second host. Not the `bashy shape` workflow. The agent was pointed at the change contract (`spec/CONTRACT.price-import.md`) as its instructions, besides the email and the sheet. |
+| What the agent saw | The prompt in `results/baseline-v1.1.0.prompt.txt` (verbatim), plus the app folder: the reference build, `spec/` (v0.3, including both contracts) and `scenario/admin/` |
 | Start | `v1.0.0` (8e1f3ae) = `runs/reference` 02038bc, the spec v0.2 reference build, with spec v0.3 (7d95edc) overlaid so `spec/CONTRACT.price-import.md` is present |
 | Request | `scenario/admin/request.txt` ("New-season retail prices from Monday") and `scenario/admin/new-season-prices.csv` |
 | Agent | Claude Code CLI 2.1.331, model Opus 5.5, headless, one session |
