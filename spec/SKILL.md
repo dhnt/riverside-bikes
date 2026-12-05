@@ -5,7 +5,7 @@ compatibility: Runs with bashy (pure-Go Bash 5.3 + Bash#); without bashy the ste
 metadata:
   type: shapeware
   shapeware: "0.1"
-  version: "0.1.0"
+  version: "0.2.0"
   min-band: "L3"
   seat-min-band: "owner=L3 admin=L3 contractor=L3"
   requires: "has=bashy"
@@ -64,17 +64,17 @@ measured bands; the first runs measure them.
 - The price import (`price-import`) is the admin's change in the scenario,
   `status: tbd`: built by shaping, not in the first build.
 
-## Open questions (for the owner's spec review)
-1. Booking on a day the shop is closed: refused, or allowed? (The contract
-   is silent; simplest: allowed.)
-2. The staff passcode's form: any string, or digits only? (Simplest: any
-   non-empty string.)
-3. Basket on the pages: kept per browser (cookie) until the order is
-   placed. The contract checks only the forms, not how the basket is kept.
-4. Price import file format: CSV with a header `sku,name,price`; `name` is
-   informational and not applied. Confirm.
-5. Should the starter's item page show stock ("3 in stock") or only
-   available/sold out? The contract does not check page text beyond the
-   price.
+## Decided at the spec review (2026-12-04, Sprint 794 director and manager)
+1. A booking on a closed day is refused, naming the next open day (v0.2):
+   a shop owner would notice a tune-up booked on a day the shop is shut.
+2. The staff passcode is any non-empty string: the smallest staff access
+   for a starter; staff accounts are a later shaping pass.
+3. The basket is kept per browser until the order is placed: no customer
+   accounts in the starter, and the contract checks only the forms.
+4. The price sheet applies `sku` and `price`; `name` is ignored and the
+   preview says so: the catalogue's names belong to the shop, not the
+   distributor.
+5. The item page shows stock as a number ("3 in stock"): what a small shop
+   shows, and it needs no extra rule.
 
 ## Known issues
